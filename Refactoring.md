@@ -153,12 +153,12 @@ Move /media/media to media/com_media
 
 ## Removed
 
-### Remove $GLOBALS['_PROFILER']
+### $GLOBALS['_PROFILER']
 
     FinderViewSearch::46 
     Use JProfiler::getInstance('Application') instead of $GLOBALS['_PROFILER']
 
-### Remove default table prefix
+### Default table prefix
 
 - Remove default table prefix from the database layer to allow to run the database without a database prefix
 Commit: https://github.com/joomlatools/joomla-platform/commit/31037be8857b21f0b1f3204cb28ae75bcfd68510
@@ -168,7 +168,7 @@ Commit: https://github.com/joomlatools/joomla-platform/commit/2df847c8faeb622686
 
 TODO: Rename schemas to extensions_schemas to keep database organised.
 
-### Remove core tags support
+### Framework tags support
 
     PlgSearchTags::144
     require_once JPATH_SITE . '/components/com_tags/helpers/route.php';
@@ -181,7 +181,7 @@ Issue : https://github.com/joomlatools/joomla-platform/issues/181
 Issue : https://github.com/joomlatools/joomla-platform/issues/191
 
 
-### Remove unused language files
+### Unused language files
 
 - https://github.com/joomla/joomla-cms/blob/staging/administrator/language/en-GB/en-GB.plg_installer_webinstaller.sys.ini 
 - https://github.com/joomla/joomla-cms/blob/staging/administrator/language/en-GB/en-GB.plg_installer_webinstaller.ini 
@@ -189,12 +189,12 @@ Issue : https://github.com/joomlatools/joomla-platform/issues/191
 - https://github.com/joomla/joomla-cms/blob/staging/administrator/language/en-GB/en-GB.plg_user_profile.ini#L7
 - https://github.com/joomla/joomla-cms/blob/staging/administrator/language/en-GB/en-GB.plg_user_profile.ini#L8
 
-### Remove unused code
+### Unused code
 
 - https://github.com/joomla/joomla-cms/blob/staging/administrator/components/com_modules/models/module.php#L873
 - https://github.com/joomla/joomla-cms/blob/staging/components/com_search/views/search/view.html.php#L143
 
-### Remove unused language keys
+### Unused language keys
 
 - COM_CONTENT_LIST_FULL_ORDERING
 - COM_CONTENT_LIST_FULL_ORDERING_DESC
