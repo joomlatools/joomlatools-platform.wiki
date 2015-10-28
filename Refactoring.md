@@ -71,7 +71,7 @@ $dPath = JPATH_PLUGINS .'/' . $type . '/' . $name . '/tmpl/default.php';
 
 Issue : https://github.com/joomlatools/joomla-platform/issues/179
 
-### Do not create admin menu item if the component has no admin functionality
+### Do not create admin menu item automatically
 
 Issue: https://github.com/joomlatools/joomla-platform/issues/215
 
