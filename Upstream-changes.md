@@ -1,5 +1,3 @@
-# Implemented
-
 Following is a list of changes made to the platform that can potentially be merged back upstream. All changes are 100% backwards and forwards compatible.
 
 ## Added
