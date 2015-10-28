@@ -1,5 +1,7 @@
 # Implemented
 
+Following is a list of changes made to the platform that could be contributed back upstream. All changes are 100% backwards and forwards compatible.
+
 ## Added
 
 ### JPATH_WEB
@@ -70,10 +72,6 @@ $dPath = JPATH_PLUGINS .'/' . $type . '/' . $name . '/tmpl/default.php';
     }
 
 Issue : https://github.com/joomlatools/joomla-platform/issues/179
-
-### Do not create admin menu item automatically
-
-Issue: https://github.com/joomlatools/joomla-platform/issues/215
 
 ## Fixed
 
@@ -168,7 +166,7 @@ Commit: https://github.com/joomlatools/joomla-platform/commit/2df847c8faeb622686
 
 TODO: Rename schemas to extensions_schemas to keep database organised.
 
-### Framework tags support
+### Partial Tags implementation
 
     PlgSearchTags::144
     require_once JPATH_SITE . '/components/com_tags/helpers/route.php';
@@ -179,7 +177,6 @@ Issue : https://github.com/joomlatools/joomla-platform/issues/181
     metadata.
 
 Issue : https://github.com/joomlatools/joomla-platform/issues/191
-
 
 ### Unused language files
 
