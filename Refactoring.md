@@ -1,80 +1,25 @@
-## Implemented
+# Implemented
 
-### Error Handling Improvements
+## Fixed
 
-    Set display_errors to 0 when error_reporting is ‘none’. Use display_errors in JErrorPage, when      
-    generating the error message.
+### Security 
 
-PR : https://github.com/joomlatools/joomla-platform/issues/163 
+- Session Fixation #253
 
-### New JPATH_WEB define
+### Bugs
 
-    define('JPATH_WEB’,       JPATH_ROOT);
-    com_media/media.php::43
-    define('COM_MEDIA_BASE',    JPATH_WEB . '/' . $params->get($path, 'images'));
+- JTableAsset::rebuild() fails #203
 
-    JInstaller::1448 
-    $destination = JPath::clean(JPATH_WEB . '/media' . $folder);
+### Performance
 
-    JHtml::* 
-    replace JPATH_ROOT with JPATH_WEB
+- Do not store the 'mediaVersion' in the database #196
 
-    PlgEditorTinymce::*
-    replace JPATH_ROOT with JPATH_WEB
-
-    JHtmlTest::*
-    replace JPATH_ROOT with JPATH_WEB
-
-    JRouterSite::64
-    $relativeScriptPath = str_replace('\\', '/', str_replace(JPATH_WEB, '', $scriptPath));
-
-    JRouterSite::68
-    if (file_exists(JPATH_WEB . $matches[0]) && ($matches[0] == $relativeScriptPath))
-
-    PlgEditorTinymce::106
-    $templates_path = JPATH_WEB . '/templates’;
-
-    MenusModelMenutypes::357
-    $folders = JFolder::folders(JPATH_WEB . '/templates', '', false, true);
-
-Commit: https://github.com/joomlatools/joomla-platform/commit/cc84a80c4b0356779ab4294534c992ad768c885d
-
-### Register Config
-
-    com_config/config.php::20
-    JLoader::registerPrefix('Config', JPATH_SITE . '/components/com_config');
-
-### New JPATH_LAYOUTS define
-
-    define('JPATH_LAYOUTS',       JPATH_ROOT . '/lib/layouts');
-    JLayoutFile::367
-    $this->addIncludePaths(JPATH_LAYOUTS);
-
-### Fix JPATH_LIBRARIES define
-
-    JCrypt::311 
-    include_once JPATH_LIBRARIES . '/compat/password/lib/password.php';
-
-    JStringPuncode::12
-    JLoader::register('idna_convert', JPATH_LIBRARIES . '/idna_convert/idna_convert.class.php');
-
-    build.php::43
-    require_once JPATH_LIBRARIES .'/cms/version/version.php';
-
-    mod_articles_categories.php::15
-    JLoader::register('JCategoryNode', JPATH_LIBRARIES . '/legacy/categories/categories.php');
-
-    JFTP::224
-    $checkValue = file_get_contents(JPATH_LIBRARIES . '/cms/version/version.php');
+## Removed
 
 ### Remove $GLOBALS['_PROFILER']
 
     FinderViewSearch::46 
     Use JProfiler::getInstance('Application') instead of $GLOBALS['_PROFILER']
-
-### New JPATH_APP define
-
-Commit:  https://github.com/joomlatools/joomla-platform/commit/69be25bc31a418202a66b532780813d389cc755a
 
 ### Remove default table prefix
 
@@ -85,69 +30,6 @@ Commit: https://github.com/joomlatools/joomla-platform/commit/31037be8857b21f0b1
 Commit: https://github.com/joomlatools/joomla-platform/commit/2df847c8faeb62268618141ebe9655b61e0fc175
 
 TODO: Rename schemas to extensions_schemas to keep database organised.
-
-### Fix Editor Path
-
-Change location of the editor to use default media path.
-
-    PlgEditorTinymce::25
-    protected $_basePath = 'media/plg_editors_tinymce';
-
-and others …
-
-### Media folder
-
-Cleanup media folder to adhere to standard naming schema.
-Move /media/media to media/com_media
-
-### Add JPATH_PLUGINS define
-
-    JPluginHelper::56
-$bPath = JPATH_PLUGINS .'/' . $type . '/' . $name . '/tmpl/' . $defaultLayout . '.php';
-
-    JPluginHelper::57
-$dPath = JPATH_PLUGINS .'/' . $type . '/' . $name . '/tmpl/default.php';
-
-### Fix JArrayHelper not found
-
-    import.legacy.php::67 
-    import::57
-    JLoader::register('JArrayHelper', JPATH_PLATFORM . '/joomla/utilities/arrayhelper.php');
-
-Issue : https://github.com/joomlatools/joomla-platform/issues/142
-
-### Fix JPATH_ADMINISTRATOR define
-
-    JApplicationCli::299
-    if (empty($file) && defined('JPATH_CONFIGURATION')) { 	$file = JPATH_CONFIGURATION . '/configuration.php';
-
-
-    JApplicationWeb::907
-    if (empty($file) && defined('JPATH_CONFIGURATION')) { 	$file = JPATH_CONFIGURATION . '/configuration.php';
-
-
-    JFactory::150
-    $file = JPATH_CONFIGURATION . '/configuration.php';
-
-### Fix JPATH_ADMINISTRATOR
-
-    MenusModelItem::981
-    $xmlFile = JPath::find(JPATH_ADMINISTRATOR . '/components/com_menus/models/forms', 'item_' . $type . '.xml');
-
-### Check if component is enabled
-
-    JHelperMedia::61 -> check if enabled
-    public function canUpload($file, $component = 'com_media') {                
-    if(JComponentHelper::isEnabled($component))
-
-
-    JToolbarHelper::165
-    if(JComponentHelper::isEnabled('com_media'))       {           
-        $bar = JToolbar::getInstance('toolbar');    // Add an upload button.           
-        $bar->appendButton('Popup', 'upload', $alt, 'index.php?option=com_media&tmpl=component&task=popupUpload&folder=' . $directory, 800, 520);       
-    }
-
-Issue : https://github.com/joomlatools/joomla-platform/issues/179
 
 ### Remove core tags support
 
@@ -199,18 +81,148 @@ These keys are not defined anywhere in the en-GB language file and not used in t
 - https://github.com/joomla/joomla-cms/blob/924e4fad9194c1dfc8c3c1a3ffddeb5fc0abbe5f/administrator/components/com_content/models/forms/filter_articles.xml#L123
 - https://github.com/joomla/joomla-cms/blob/924e4fad9194c1dfc8c3c1a3ffddeb5fc0abbe5f/administrator/components/com_content/models/forms/filter_featured.xml#L119
 
-### Performance optimisations
+## Improved
 
-- Issue : https://github.com/joomlatools/joomla-platform/issues/196
+### Error Handling
 
-### Bug fixes
+    Set display_errors to 0 when error_reporting is ‘none’. Use display_errors in JErrorPage, when      
+    generating the error message.
 
-- Issue : https://github.com/joomlatools/joomla-platform/issues/203
+PR : https://github.com/joomlatools/joomla-platform/issues/163
+
+### Use JPATH_LIBRARIES define
+
+    JCrypt::311 
+    include_once JPATH_LIBRARIES . '/compat/password/lib/password.php';
+
+    JStringPuncode::12
+    JLoader::register('idna_convert', JPATH_LIBRARIES . '/idna_convert/idna_convert.class.php');
+
+    build.php::43
+    require_once JPATH_LIBRARIES .'/cms/version/version.php';
+
+    mod_articles_categories.php::15
+    JLoader::register('JCategoryNode', JPATH_LIBRARIES . '/legacy/categories/categories.php');
+
+    JFTP::224
+    $checkValue = file_get_contents(JPATH_LIBRARIES . '/cms/version/version.php'); 
+
+### Use JPATH_ADMINISTRATOR define
+
+    MenusModelItem::981
+    $xmlFile = JPath::find(JPATH_ADMINISTRATOR . '/components/com_menus/models/forms', 'item_' . $type . '.xml');
+
+### Use JPATH_CONFIGURATION define
+
+    JApplicationCli::299
+    if (empty($file) && defined('JPATH_CONFIGURATION')) { 	$file = JPATH_CONFIGURATION . '/configuration.php';
+
+
+    JApplicationWeb::907
+    if (empty($file) && defined('JPATH_CONFIGURATION')) { 	$file = JPATH_CONFIGURATION . '/configuration.php';
+
+
+    JFactory::150
+    $file = JPATH_CONFIGURATION . '/configuration.php';
+
+### Change Editor Path
+
+Change location of the editor to use default media path.
+
+    PlgEditorTinymce::25
+    protected $_basePath = 'media/plg_editors_tinymce';
+
+and others …
+
+### Media folder
+
+Cleanup media folder to adhere to standard naming schema.
+Move /media/media to media/com_media
 
 ### Reference wrong language keys 
 
 - https://github.com/joomla/joomla-cms/blob/staging/administrator/components/com_users/access.xml#L13
 
-## Consideration
+### Fix JArrayHelper not found
+
+    import.legacy.php::67 
+    import::57
+    JLoader::register('JArrayHelper', JPATH_PLATFORM . '/joomla/utilities/arrayhelper.php');
+
+Issue : https://github.com/joomlatools/joomla-platform/issues/142
+
+## Added
+
+### New JPATH_WEB define
+
+    define('JPATH_WEB’,       JPATH_ROOT);
+    com_media/media.php::43
+    define('COM_MEDIA_BASE',    JPATH_WEB . '/' . $params->get($path, 'images'));
+
+    JInstaller::1448 
+    $destination = JPath::clean(JPATH_WEB . '/media' . $folder);
+
+    JHtml::* 
+    replace JPATH_ROOT with JPATH_WEB
+
+    PlgEditorTinymce::*
+    replace JPATH_ROOT with JPATH_WEB
+
+    JHtmlTest::*
+    replace JPATH_ROOT with JPATH_WEB
+
+    JRouterSite::64
+    $relativeScriptPath = str_replace('\\', '/', str_replace(JPATH_WEB, '', $scriptPath));
+
+    JRouterSite::68
+    if (file_exists(JPATH_WEB . $matches[0]) && ($matches[0] == $relativeScriptPath))
+
+    PlgEditorTinymce::106
+    $templates_path = JPATH_WEB . '/templates’;
+
+    MenusModelMenutypes::357
+    $folders = JFolder::folders(JPATH_WEB . '/templates', '', false, true);
+
+Commit: https://github.com/joomlatools/joomla-platform/commit/cc84a80c4b0356779ab4294534c992ad768c885d
+
+### New JPATH_LAYOUTS define
+
+    define('JPATH_LAYOUTS',       JPATH_ROOT . '/lib/layouts');
+    JLayoutFile::367
+    $this->addIncludePaths(JPATH_LAYOUTS);
+
+### New JPATH_APP define
+
+Commit:  https://github.com/joomlatools/joomla-platform/commit/69be25bc31a418202a66b532780813d389cc755a
+
+### Add JPATH_PLUGINS define
+
+    JPluginHelper::56
+$bPath = JPATH_PLUGINS .'/' . $type . '/' . $name . '/tmpl/' . $defaultLayout . '.php';
+
+ JPluginHelper::57
+$dPath = JPATH_PLUGINS .'/' . $type . '/' . $name . '/tmpl/default.php';
+
+### Register Config
+
+    com_config/config.php::20
+    JLoader::registerPrefix('Config', JPATH_SITE . '/components/com_config');
+
+### Check if component is enabled
+
+    JHelperMedia::61 -> check if enabled
+    public function canUpload($file, $component = 'com_media') {                
+    if(JComponentHelper::isEnabled($component))
+
+
+    JToolbarHelper::165
+    if(JComponentHelper::isEnabled('com_media'))       {           
+        $bar = JToolbar::getInstance('toolbar');    // Add an upload button.           
+        $bar->appendButton('Popup', 'upload', $alt, 'index.php?option=com_media&tmpl=component&task=popupUpload&folder=' . $directory, 800, 520);       
+    }
+
+Issue : https://github.com/joomlatools/joomla-platform/issues/179
+
+# Consideration
 
 - https://groups.google.com/forum/#!folder/Joomla/joomla-dev-cms/_DRSgiKvGBI
