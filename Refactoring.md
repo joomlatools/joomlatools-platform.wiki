@@ -100,7 +100,7 @@ Issue: https://github.com/joomlatools/joomla-platform/issues/215
 
 PR : https://github.com/joomlatools/joomla-platform/issues/163
 
-### Use JPATH_LIBRARIES define
+### Use JPATH_LIBRARIES
 
     JCrypt::311 
     include_once JPATH_LIBRARIES . '/compat/password/lib/password.php';
@@ -117,12 +117,12 @@ PR : https://github.com/joomlatools/joomla-platform/issues/163
     JFTP::224
     $checkValue = file_get_contents(JPATH_LIBRARIES . '/cms/version/version.php'); 
 
-### Use JPATH_ADMINISTRATOR define
+### Use JPATH_ADMINISTRATOR 
 
     MenusModelItem::981
     $xmlFile = JPath::find(JPATH_ADMINISTRATOR . '/components/com_menus/models/forms', 'item_' . $type . '.xml');
 
-### Use JPATH_CONFIGURATION define
+### Use JPATH_CONFIGURATION 
 
     JApplicationCli::299
     if (empty($file) && defined('JPATH_CONFIGURATION')) { 	$file = JPATH_CONFIGURATION . '/configuration.php';
