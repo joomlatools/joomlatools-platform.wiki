@@ -80,7 +80,7 @@ Issue: https://github.com/joomlatools/joomla-platform/issues/215
 ### Security 
 
 - Session Fixation [#253](https://github.com/joomlatools/joomla-platform/issues/253)
-- Joomla 3.4.5 issues [#249](https://github.com/joomlatools/joomla-platform/issues/249)
+- Joomla 3.4.5 [#249](https://github.com/joomlatools/joomla-platform/issues/249)
 
 ### Bugs
 
