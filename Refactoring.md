@@ -89,7 +89,6 @@ Issue: https://github.com/joomlatools/joomla-platform/issues/215
 ### Performance
 
 - Do not store the 'mediaVersion' in the database [#196](https://github.com/joomlatools/joomla-platform/issues/196)
-
 - Use MyISAM engine for users_sessions table [#222](https://github.com/joomlatools/joomla-platform/issues/222)
 
 ## Changed
