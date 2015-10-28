@@ -85,6 +85,7 @@ Issue: https://github.com/joomlatools/joomla-platform/issues/215
 ### Bugs
 
 - JTableAsset::rebuild() fails [#203](https://github.com/joomlatools/joomla-platform/issues/203)
+- Reference wrong language keys [code](https://github.com/joomla/joomla-cms/blob/staging/administrator/components/com_users/access.xml#L13)
 
 ### Performance
 
@@ -148,10 +149,6 @@ and others …
 
 Cleanup media folder to adhere to standard naming schema.
 Move /media/media to media/com_media
-
-### Reference wrong language keys 
-
-- https://github.com/joomla/joomla-cms/blob/staging/administrator/components/com_users/access.xml#L13
 
 ### Fix JArrayHelper not found
 
