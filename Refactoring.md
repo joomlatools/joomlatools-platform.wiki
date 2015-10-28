@@ -1,5 +1,3 @@
-# Overview of changes
-
 ## Implemented
 
 ### Error Handling Improvements
