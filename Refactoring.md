@@ -2,7 +2,7 @@
 
 ## Added
 
-### JPATH_WEB define
+### JPATH_WEB
 
     define('JPATH_WEB’,       JPATH_ROOT);
     com_media/media.php::43
@@ -34,17 +34,17 @@
 
 Commit: https://github.com/joomlatools/joomla-platform/commit/cc84a80c4b0356779ab4294534c992ad768c885d
 
-### JPATH_LAYOUTS define
+### JPATH_LAYOUTS
 
     define('JPATH_LAYOUTS',       JPATH_ROOT . '/lib/layouts');
     JLayoutFile::367
     $this->addIncludePaths(JPATH_LAYOUTS);
 
-### JPATH_APP define
+### JPATH_APP
 
 Commit:  https://github.com/joomlatools/joomla-platform/commit/69be25bc31a418202a66b532780813d389cc755a
 
-### JPATH_PLUGINS define
+### JPATH_PLUGINS
 
     JPluginHelper::56
 $bPath = JPATH_PLUGINS .'/' . $type . '/' . $name . '/tmpl/' . $defaultLayout . '.php';
