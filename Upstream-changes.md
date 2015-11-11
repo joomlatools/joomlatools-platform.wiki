@@ -215,3 +215,11 @@ These keys are not defined anywhere in the en-GB language file and not used in t
 # Consideration
 
 - https://groups.google.com/forum/#!folder/Joomla/joomla-dev-cms/_DRSgiKvGBI
+
+# Other
+
+### Debug Plugin Optimisations
+
+To uncouple the debug plugin from the css, the loading of the debug.css should happen in the plugin and the plugin should be injected to the bottom of the page by the plugin instead of being loaded using a module position in the template. 
+
+Issue : https://github.com/joomlatools/joomla-platform/issues/261
