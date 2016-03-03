@@ -1,1 +1,1 @@
-Welcome to the joomla-platform wiki!
+Welcome to the Joomlatools Platform wiki!
